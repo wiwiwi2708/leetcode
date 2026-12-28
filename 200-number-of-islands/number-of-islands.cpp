@@ -13,6 +13,8 @@ public:
             bfs(r, c - 1, grid);
     }
     int numIslands(vector<vector<char>>& grid) {
+        ios_base::sync_with_stdio(false);
+        cin.tie(NULL);
         m = grid.size();
         n = grid[0].size();
         int ans = 0;
