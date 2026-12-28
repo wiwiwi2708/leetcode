@@ -1,38 +1,31 @@
 class Solution {
 public:
-    int n, m;
-    vector<pair<int, int>> directions = {{0, 1}, {1, 0}, {-1, 0}, {0, -1}};
-    vector<vector<int>> visited;
-
-    void bfs(int row, int col, vector<vector<char>>& grid){
-        visited[row][col] = 1;
-
-        for(auto dir: directions){
-            int nrow = row + dir.first;
-            int ncol = col + dir.second;
-
-            if(nrow<0 || ncol<0 || nrow>=n || ncol>=m) continue;
-            if(visited[nrow][ncol]==1 || grid[nrow][ncol]=='0') continue;
-
-            bfs(nrow, ncol, grid);
-        }
+    int m, n;
+    void bfs(int r, int c, vector<vector<char>>& grid) {
+        grid[r][c] = '0';
+        if (r + 1 < m && grid[r + 1][c] == '1')
+            bfs(r + 1, c, grid);
+        if (c + 1 < n && grid[r][c + 1] == '1')
+            bfs(r, c + 1, grid);
+        if (r - 1 >= 0 && grid[r - 1][c] == '1')
+            bfs(r - 1, c, grid);
+        if (c - 1 >= 0 && grid[r][c - 1] == '1')
+            bfs(r, c - 1, grid);
     }
-
     int numIslands(vector<vector<char>>& grid) {
-        n = grid.size();
-        m = grid[0].size();
-        visited.assign(n, vector<int>(m, 0));
-        int res = 0;
+        m = grid.size();
+        n = grid[0].size();
+        int ans = 0;
 
-        for(int row = 0; row<n; row++){
-            for(int col=0; col<m; col++){
-                if(grid[row][col]=='1' && visited[row][col]==0){
-                    res++;
-                    bfs(row, col, grid);
+        for (int r = 0; r < m; r++) {
+            for (int c = 0; c < n; c++) {
+                if (grid[r][c] == '1') {
+                    ans++;
+                    bfs(r, c, grid);
                 }
             }
         }
 
-        return res;
+        return ans;
     }
 };
