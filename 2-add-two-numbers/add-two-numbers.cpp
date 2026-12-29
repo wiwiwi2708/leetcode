@@ -16,11 +16,10 @@ public:
         int car = 0;
         while (l1 != nullptr && l2 != nullptr) {
             int s = l1->val + l2->val + car;
-            car = 0;
-            if (s >= 10) {
+            
                 car = s / 10;
                 s = s % 10;
-            }
+            
             temp->next = new ListNode(s);
             temp = temp->next;
             l1 = l1->next;
@@ -28,11 +27,10 @@ public:
         }
         while (l1 != nullptr) {
             int s = l1->val + car;
-            car = 0;
-            if (s >= 10) {
+            
                 car = s / 10;
                 s = s % 10;
-            }
+            
             temp->next = new ListNode(s);
             temp = temp->next;
             l1 = l1->next;
@@ -40,11 +38,10 @@ public:
 
         while (l2 != nullptr) {
             int s = l2->val + car;
-            car = 0;
-            if (s >= 10) {
+           
                 car = s / 10;
                 s = s % 10;
-            }
+            
             temp->next = new ListNode(s);
             temp = temp->next;
              l2 = l2-> next;
