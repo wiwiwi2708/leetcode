@@ -8,25 +8,14 @@ public:
     }
 
     bool addCar(int carType) {
-        if (carType == 1) {
-            if (mp[1] <= 0)
-                return false;
-            else
-                mp[1]--;
-            return true;
-        } else if (carType == 2) {
-            if (mp[2] <= 0)
-                return false;
-            else
-                mp[2]--;
-            return true;
-        } else {
-            if (mp[3] <= 0)
-                return false;
-            else
-                mp[3]--;
+        if(mp[carType] > 0){
+            mp[carType]--;
+            if(mp[carType] == 0){
+                mp.erase(carType);
+            }
             return true;
         }
+        return false;
     }
 };
 
