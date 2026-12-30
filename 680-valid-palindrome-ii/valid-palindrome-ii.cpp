@@ -1,56 +1,25 @@
 class Solution {
 public:
+    bool check(string s,int l,int r){
+        while(l<r){
+            if(s[l]!=s[r])
+              return false;
+            l++;
+            r--;  
+        }
+        return true;
+    }
     bool validPalindrome(string s) {
-        int l = 0;
-        int r = s.size() - 1;
-        bool removed = false;
-        bool ans1 = true;
-        while (l <= r) {
-            if (s[l] != s[r]) {
-                if (removed){
-                    ans1 =  false;
-                    break;}
-                if (s[l + 1] == s[r]) {
-                    l++;
-                    removed = true;
-                } else if (s[r - 1] == s[l]) {
-                    r--;
-                    removed = true;
-                } else{
-                    ans1 = false;
-                    break;
-                }
-                continue;
-            }
+        int n=s.size();
+        int l=0;
+        int r=n-1;
+        while(l<r){
+            if(s[l]!=s[r])
+               return check(s,l+1,r)||check(s,l,r-1);
             l++;
-            r--;
+            r--;   
         }
-
-        l = 0;
-        r = s.size() - 1;
-        removed = false;
-        bool ans2 = true;
-        while (l <= r) {
-            if (s[l] != s[r]) {
-                if (removed){
-                    ans2 =  false;
-                    break;}
-                if (s[r - 1] == s[l]) {
-                    r--;
-                    removed = true;
-                }else if (s[l + 1] == s[r]) {
-                    l++;
-                    removed = true;
-                }  else{
-                    ans2 = false;
-                    break;
-                }
-                continue;
-            }
-            l++;
-            r--;
-        }
-
-        return ans2 || ans1;
+        return true;
+        
     }
 };
