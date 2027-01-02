@@ -1,63 +1,44 @@
 class Solution {
 public:
     int m, n;
-    vector<pair<int, int>> neighbors = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
-    bool bfs(int src_val, int src_r, int src_c, vector<vector<int>>& visited,
-             vector<vector<char>>& grid) {
-        visited[src_r][src_c] = 1;
-        queue<pair<pair<int, int>, pair<int, int>>> q;
-        q.push({{src_r, src_c}, {-1, -1}});
+    int dirs[5] = {0, 1, 0, -1, 0};
+
+    bool bfs(int sr, int sc, vector<vector<bool>>& vis, vector<vector<char>>& grid) {
+        queue<pair<int, int>> q;
+        q.push({sr, sc});
+
         while (!q.empty()) {
-            auto nodes = q.front();
+            auto [r, c] = q.front();
             q.pop();
-            auto node = nodes.first;
-            int r = node.first, c = node.second;
-            auto parent = nodes.second;
-            for (auto d : neighbors) {
-                int nr = r + d.first;
-                int nc = c + d.second;
-                if (nr != parent.first || nc != parent.second){
-                    if (nr < 0 || nc < 0 || nr >= m || nc >= n)
-                        continue;
-                if (grid[nr][nc] == grid[r][c]) {
-                    if (visited[nr][nc] != 1) {
-                        visited[nr][nc] = 1;
-                        q.push({{nr, nc}, {r, c}});
-                    } else {
-                        return true;
-                    }
+
+            if (vis[r][c]) return true;
+            vis[r][c] = true;
+
+            for (int k = 0; k < 4; k++) {
+                int nr = r + dirs[k];
+                int nc = c + dirs[k + 1];
+
+                if (nr >= 0 && nc >= 0 && nr < m && nc < n && 
+                    !vis[nr][nc] && grid[nr][nc] == grid[r][c]) {
+                    q.push({nr, nc});
                 }
             }
         }
+        return false;
     }
 
-    return false;
-} bool containsCycle(vector<vector<char>>& grid) {
-    m = grid.size();
-    n = grid[0].size();
+    bool containsCycle(vector<vector<char>>& grid) {
+        m = grid.size();
+        n = grid[0].size();
+        vector<vector<bool>> vis(m, vector<bool>(n, false));
 
-    vector<vector<int>> visited(m, vector<int>(n, 0));
-
-    for (int i = 0; i < m; i++) {
-        for (int j = 0; j < n; j++) {
-            if (visited[i][j] != 1) {
-                // cout << " i j " << i << " " << j << '\n';
-                bool found = bfs(grid[i][j], i, j, visited, grid);
-                // cout << "found " << found << '\n';
-                // cout << "visited" << '\n';
-                // for (auto each : visited) {
-                //     for (int k : each) {
-                //         cout << k << " ";
-                //     }
-                //     cout << '\n';
-                // }
-                if (found)
-                    return found;
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (!vis[i][j] && bfs(i, j, vis, grid)) {
+                    return true;
+                }
             }
         }
+        return false;
     }
-
-    return false;
-}
-}
-;
+};
